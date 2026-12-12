@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="GCAI by ORTI — أكاديمية ذكية لإدارة الجيمينج كافيه والكافيهات">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>GCAI by ORTI</title>
+<style>
+:root{--bg:#08090b;--panel:#111317;--panel2:#171a20;--line:#292b31;--gold:#d6b46b;--gold2:#f0d89c;--muted:#a3a5ad;--white:#f5f3ee;--green:#7bc9a4;--blue:#7d9cff;--purple:#bd9aff;--red:#ed8c8c;--r:20px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,rgba(214,180,107,.13),transparent 36%),radial-gradient(ellipse at 0% 55%,rgba(95,80,150,.09),transparent 32%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+button,input,textarea{font:inherit}button{cursor:pointer} .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid rgba(214,180,107,.55);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-weight:800;letter-spacing:-2px;background:linear-gradient(145deg,#262016,#111)}.brand-name{font-size:15px;font-weight:800;letter-spacing:1.2px}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1.4px}.avatar{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);background:#17181c}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.hero{padding:19px 0 20px}.hero h1{font-size:29px;line-height:1.35;margin:8px 0 7px;font-weight:800;letter-spacing:-.5px}.hero p{color:var(--muted);font-size:13px;line-height:1.8;margin:0;max-width:560px}
+.card{background:linear-gradient(145deg,rgba(25,27,32,.98),rgba(15,16,19,.98));border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-bottom:13px;box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.card.gold{border-color:rgba(214,180,107,.38);background:linear-gradient(135deg,rgba(50,40,22,.64),rgba(18,19,22,.98) 65%)}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h2,.card h3{margin:0;font-size:16px}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted);line-height:1.7}.pill{border:1px solid rgba(214,180,107,.32);color:var(--gold2);background:rgba(214,180,107,.08);padding:6px 10px;border-radius:99px;font-size:10px;white-space:nowrap}
+.primary{background:linear-gradient(135deg,#e5c982,#b58b43);color:#15120b;border:0;border-radius:13px;padding:12px 16px;font-weight:800;font-size:13px;width:100%;box-shadow:0 6px 20px rgba(214,180,107,.12)}
+.secondary{background:#202229;border:1px solid #343740;color:var(--white);border-radius:12px;padding:11px 14px;font-size:12px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:9px 12px;font-size:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#15171c;border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{font-size:23px;color:var(--gold2);display:block}.stat span{font-size:10px;color:var(--muted)}
+.section-title{font-size:16px;margin:22px 2px 12px;font-weight:800}.lesson-row,.expert-row,.menu-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}.lesson-row:first-of-type{border-top:0}.ico{width:39px;height:39px;border-radius:13px;background:#242127;border:1px solid #39323a;display:grid;place-items:center;font-size:18px;flex:none}.lesson-row b,.expert-row b{font-size:13px;display:block}.lesson-row small,.expert-row small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.progress{height:7px;background:#292b31;border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:8.33%;background:linear-gradient(90deg,#9e7739,#f0d89c);border-radius:99px}
+.tagrow{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:10px;color:#c4c5ca;background:#22252c;padding:6px 9px;border-radius:8px}
+.bottomnav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(10,11,13,.94);backdrop-filter:blur(18px);border-top:1px solid #25272c;display:flex;justify-content:center}.navinner{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.navbtn{background:none;border:0;color:#777b84;font-size:9px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:5px}.navbtn .navico{font-size:19px}.navbtn.active{color:var(--gold2)}.navbtn.active .navico{filter:drop-shadow(0 0 7px rgba(214,180,107,.45))}
+.chatbox{min-height:280px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:4px 0 12px}.bubble{max-width:88%;padding:12px 13px;border-radius:16px;font-size:12px;line-height:1.85}.bubble.ai{align-self:flex-start;background:#202229;border:1px solid #30333b;border-top-right-radius:5px}.bubble.user{align-self:flex-end;background:#3b3020;border:1px solid #725b34;border-top-left-radius:5px}.chatinput{display:flex;gap:8px}.chatinput textarea{flex:1;resize:vertical;min-height:44px;max-height:100px;background:#0b0c0f;border:1px solid #353740;border-radius:13px;color:white;padding:12px;font-size:12px;outline:none}.send{width:48px;border:0;border-radius:13px;background:var(--gold);color:#16120a;font-weight:900}
+.option{display:block;padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#14161a;font-size:12px;line-height:1.6}.option input{accent-color:var(--gold);margin-left:8px}
+.field{width:100%;background:#0b0c0f;border:1px solid #353740;border-radius:12px;color:white;padding:12px;font-size:12px;outline:none;margin:8px 0}
+.result{background:#171a20;border:1px solid #363941;border-radius:13px;padding:12px;font-size:12px;line-height:1.8;margin-top:12px}
+.footer-note{text-align:center;color:#666a73;font-size:9px;margin:22px 0 6px}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.hero h1{font-size:36px}.grid3{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">GC</div><div><div class="brand-name">GCAI <span style="color:var(--gold)">by ORTI</span></div><div class="brand-sub">INTELLIGENT BUSINESS ACADEMY</div></div></div>
+ <div class="avatar">O</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="hero"><div class="eyebrow">YOUR BUSINESS. YOUR NEXT LEVEL.</div><h1>مساء الخير،<br><span style="color:var(--gold2)">خلّينا نطوّر طريقة تفكيرك.</span></h1><p>أكاديمية ذكية ومستشارك العملي لإدارة الجيمينج كافيه والكافيهات. خطوة واحدة كل يوم تصنع فرقًا.</p></div>
+ <div class="card gold">
+  <div class="cardhead"><div><div class="eyebrow">TODAY'S SESSION</div><h2 style="margin-top:7px">درس اليوم: مصادر الإيرادات</h2></div><span class="pill">الوحدة 01</span></div>
+  <p class="small">تعرّف على مصادر الدخل، وميّز بين الإيراد والربح، ثم طبّق على حالة الدراع بايظ.</p>
+  <div class="tagrow" style="margin:12px 0"><span class="tag">20–30 دقيقة</span><span class="tag">تطبيق عملي</span><span class="tag">اختبار قصير</span></div>
+  <button class="primary" onclick="openLesson()">ابدأ الدرس <span>←</span></button>
+ </div>
+ <div class="grid2">
+  <div class="stat"><b id="statLessons">0</b><span>دروس مكتملة</span></div>
+  <div class="stat"><b id="statScore">—</b><span>آخر نتيجة اختبار</span></div>
+ </div>
+ <div class="section-title">مساحتك الذكية</div>
+ <div class="grid2">
+  <div class="card" onclick="showPage('advisor')" style="margin:0;cursor:pointer"><div class="ico">✦</div><h3 style="margin:10px 0 5px">المستشار AI</h3><div class="small">حلّل مشكلة أو قرارًا إداريًا.</div></div>
+  <div class="card" onclick="showPage('experts')" style="margin:0;cursor:pointer"><div class="ico">◈</div><h3 style="margin:10px 0 5px">مجلس الخبراء</h3><div class="small">زوايا متعددة لتحليل القرار.</div></div>
+  <div class="card" onclick="showPage('simulation')" style="margin:0;cursor:pointer"><div class="ico">▣</div><h3 style="margin:10px 0 5px">مختبر المحاكاة</h3><div class="small">اختبر قراراتك في بيئة آمنة.</div></div>
+  <div class="card" onclick="showPage('progress')" style="margin:0;cursor:pointer"><div class="ico">↗</div><h3 style="margin:10px 0 5px">تقدمي</h3><div class="small">تابع مهاراتك ونتائجك.</div></div>
+ </div>
+ <div class="footer-note">PROTOTYPE 0.1 · AI CONNECTION NOT YET ENABLED</div>
+</section>
+
+<section class="page" id="academy">
+ <div class="hero"><div class="eyebrow">ACADEMY</div><h1>رحلتك التعليمية</h1><p>من أساسيات الصناعة إلى إدارة مشروع متكامل وقيادة فريق عمل.</p></div>
+ <div class="card">
+  <div class="cardhead"><h2>المستوى الأول · التأسيس</h2><span class="pill">مبتدئ</span></div>
+  <div class="small">الوحدة 01 — أساسيات صناعة الجيمينج كافيه</div>
+  <div class="progress"><i id="courseProgress"></i></div>
+  <div class="small" id="courseLabel">0 من 12 درس مكتمل</div>
+  <div class="lesson-row"><div class="ico">01</div><div style="flex:1"><b>فهم صناعة الجيمينج كافيه</b><small>نموذج العمل ومصادر الإيرادات</small></div><span class="pill">ابدأ</span></div>
+  <div class="lesson-row"><div class="ico">02</div><div style="flex:1"><b>أنواع العملاء وتجربتهم</b><small>الاحتياج والقيمة والولاء</small></div><span class="tag">قادم</span></div>
+  <div class="lesson-row"><div class="ico">03</div><div style="flex:1"><b>نماذج الإيرادات والتسعير</b><small>كيف يربح المشروع؟</small></div><span class="tag">قادم</span></div>
+  <div class="lesson-row"><div class="ico">04</div><div style="flex:1"><b>قراءة السوق والمنافسة</b><small>تحليل الفرص والمخاطر</small></div><span class="tag">قادم</span></div>
+  <button class="primary" onclick="openLesson()">متابعة التعلم</button>
+ </div>
+ <div class="small">بقية الدروس تظهر تدريجيًا عند اعتماد المحتوى العلمي.</div>
+</section>
+
+<section class="page" id="advisor">
+ <div class="hero"><div class="eyebrow">OPEN BUSINESS ADVISOR</div><h1>اسأل مستشارك</h1><p>اكتب المشكلة أو القرار. في هذا النموذج التجريبي ستختبر شكل الحوار؛ الردود الحالية تجريبية وليست متصلة بنموذج AI خارجي.</p></div>
+ <div class="card">
+  <div class="tagrow" style="margin-bottom:12px"><span class="tag">التشغيل</span><span class="tag">المالية</span><span class="tag">التسويق</span><span class="tag">الموظفون</span></div>
+  <div class="chatbox" id="chatbox"><div class="bubble ai">أهلًا بك. أنا مستشارك في GCAI. اشرح لي الموقف، وسأساعدك في ترتيب عناصر التحليل. الاتصال الذكي الفعلي سيُضاف في مرحلة لاحقة.</div></div>
+  <div class="chatinput"><textarea id="chatInput" placeholder="اكتب مشكلتك أو قرارك..."></textarea><button class="send" onclick="sendChat()">➤</button></div>
+ </div>
+</section>
+
+<section class="page" id="experts">
+ <div class="hero"><div class="eyebrow">EXPERT COUNCIL</div><h1>مجلس الخبراء</h1><p>حلّل قراراتك من زوايا متخصصة بدل الاعتماد على رأي واحد.</p></div>
+ <div class="card">
+  <div class="expert-row"><div class="ico">₣</div><div><b>الخبير المالي</b><small>التكلفة، الهامش، التدفق النقدي.</small></div></div>
+  <div class="expert-row"><div class="ico">⚙</div><div><b>مدير التشغيل</b><small>القدرة التشغيلية، الجودة، الموارد.</small></div></div>
+  <div class="expert-row"><div class="ico">⌁</div><div><b>خبير التسويق</b><small>الطلب، العملاء، قنوات البيع.</small></div></div>
+  <div class="expert-row"><div class="ico">⌘</div><div><b>الخبير الفني</b><small>المعدات، الصيانة، المتطلبات.</small></div></div>
+  <div class="expert-row"><div class="ico">◇</div><div><b>المراجع الناقد</b><small>الافتراضات، المخاطر، الثغرات.</small></div></div>
+  <label class="small" for="decision">القرار الذي تريد تحليله</label>
+  <textarea class="field" id="decision" rows="3" placeholder="مثال: هل أبدأ قسم بيع الأجهزة وصيانة الدراعات؟"></textarea>
+  <button class="primary" onclick="runCouncil()">جهّز تحليل مجلس الخبراء</button>
+  <div id="councilResult"></div>
+ </div>
+</section>
+
+<section class="page" id="simulation">
+ <div class="hero"><div class="eyebrow">BUSINESS SIMULATION LAB</div><h1>مختبر القرارات</h1><p>تدرّب على قرارات الإدارة في سيناريوهات تعليمية دون المخاطرة بأموال حقيقية.</p></div>
+ <div class="card">
+  <div class="cardhead"><h2>سيناريو: استثمار 30,000 جنيه</h2><span class="pill">محاكاة</span></div>
+  <p class="small">أمامك نشاطان محتملان. اختر قرارك، ثم راجع الأسئلة التي يجب أن تجيب عنها قبل التنفيذ الواقعي.</p>
+  <label class="option"><input type="radio" name="sim" value="repair"> بيع الأجهزة وصيانة الدراعات</label>
+  <label class="option"><input type="radio" name="sim" value="events"> المناسبات وأعياد الميلاد</label>
+  <label class="option"><input type="radio" name="sim" value="hold"> الاحتفاظ بالميزانية لحين جمع بيانات أكثر</label>
+  <button class="primary" onclick="runSimulation()">حلّل اختياري</button>
+  <div id="simResult"></div>
+ </div>
+</section>
+
+<section class="page" id="progress">
+ <div class="hero"><div class="eyebrow">MY DEVELOPMENT</div><h1>تقدمك ومهاراتك</h1><p>سجل تجريبي محلي على هذا الجهاز. ستتم إضافة مزامنة آمنة وحسابات المستخدمين لاحقًا.</p></div>
+ <div class="grid2">
+  <div class="stat"><b id="pLessons">0</b><span>دروس مكتملة</span></div>
+  <div class="stat"><b id="pScore">—</b><span>أفضل نتيجة</span></div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <div class="cardhead"><h2>خريطة المهارات</h2><span class="pill">تقييم أولي</span></div>
+  <div class="lesson-row"><div style="flex:1"><b>فهم نموذج العمل</b><div class="progress"><i style="width:35%"></i></div></div><small>قيد التقييم</small></div>
+  <div class="lesson-row"><div style="flex:1"><b>اتخاذ القرار الاستثماري</b><div class="progress"><i style="width:20%;background:var(--purple)"></i></div></div><small>قيد التطوير</small></div>
+  <div class="lesson-row"><div style="flex:1"><b>التحليل المالي</b><div class="progress"><i style="width:8%;background:var(--blue)"></i></div></div><small>لم يُقيّم</small></div>
+  <div class="small">النسب المعروضة توضيحية وليست درجات معتمدة.</div>
+ </div>
+ <div class="card">
+  <h3>البيانات والنسخ الاحتياطي</h3>
+  <p class="small">بيانات هذا النموذج تُحفظ محليًا في IndexedDB على هذا المتصفح. لا تضع بيانات مالية حساسة في النسخة التجريبية.</p>
+  <div class="grid2"><button class="secondary" onclick="exportData()">تصدير سجل تجريبي</button><button class="secondary" onclick="resetData()">مسح بيانات التجربة</button></div>
+  <div class="small" id="storageStatus" style="margin-top:10px">جاري فحص التخزين...</div>
+ </div>
+</section>
+
+<section class="page" id="lesson">
+ <div class="hero"><div class="eyebrow">ACADEMY · LESSON 01</div><h1>فهم صناعة الجيمينج كافيه</h1><p>الدرس الأول — ما الذي يبيعه المشروع فعليًا؟</p></div>
+ <div class="card">
+  <h2>الفكرة الأساسية</h2>
+  <p class="small" style="font-size:13px">الجيمينج كافيه مشروع يقدم تجربة ترفيهية وخدمات مرتبطة بها، وليس مجرد أجهزة ألعاب. قد تشمل القيمة المقدمة وقت اللعب، الغرف الخاصة، المشروبات، المناسبات والبطولات.</p>
+  <div class="tagrow"><span class="tag">Gaming</span><span class="tag">Café</span><span class="tag">VIP</span><span class="tag">Events</span></div>
+ </div>
+ <div class="card">
+  <h2>اختبر فهمك</h2>
+  <p class="small">ما الوصف الأدق لما يقدمه الجيمينج كافيه؟</p>
+  <label class="option"><input type="radio" name="quiz" value="a"> أجهزة PlayStation فقط.</label>
+  <label class="option"><input type="radio" name="quiz" value="b"> تجربة ترفيهية متكاملة وخدمات مرتبطة بها.</label>
+  <label class="option"><input type="radio" name="quiz" value="c"> مشروبات ومأكولات فقط.</label>
+  <button class="primary" onclick="gradeLesson()">تصحيح الإجابة</button>
+  <div id="quizResult"></div>
+ </div>
+ <button class="secondary" style="width:100%" onclick="showPage('academy')">العودة للأكاديمية</button>
+</section>
+</main>
+</div>
+
+<nav class="bottomnav"><div class="navinner">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="navico">⌂</span>الرئيسية</button>
+ <button class="navbtn" data-page="academy" onclick="showPage('academy')"><span class="navico">▤</span>الأكاديمية</button>
+ <button class="navbtn" data-page="advisor" onclick="showPage('advisor')"><span class="navico">✦</span>المستشار</button>
+ <button class="navbtn" data-page="experts" onclick="showPage('experts')"><span class="navico">◈</span>الخبراء</button>
+ <button class="navbtn" data-page="progress" onclick="showPage('progress')"><span class="navico">↗</span>تقدمي</button>
+</div></nav>
+
+<script>
+const DB_NAME='gcai-prototype-db', STORE='records';
+let db;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function saveRecord(record){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(record);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)})}
+function getRecord(id){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='progress'||id==='home')refreshStats()}
+function openLesson(){showPage('lesson')}
+async function refreshStats(){if(!db)return;const lesson=await getRecord('lesson01');const score=await getRecord('lastScore');const best=await getRecord('bestScore');let n=lesson?.completed?1:0;['statLessons','pLessons'].forEach(id=>document.getElementById(id).textContent=n);document.getElementById('courseLabel').textContent=n+' من 12 درس مكتمل';document.getElementById('courseProgress').style.width=(n/12*100)+'%';document.getElementById('statScore').textContent=score?score.value+'/100':'—';document.getElementById('pScore').textContent=best?best.value+'/100':'—'}
+async function gradeLesson(){const v=document.querySelector('input[name="quiz"]:checked');const box=document.getElementById('quizResult');if(!v){box.innerHTML='<div class="result">اختَر إجابة أولًا.</div>';return}const correct=v.value==='b';const score=correct?100:0;await saveRecord({id:'lastScore',value:score,date:new Date().toISOString()});const old=await getRecord('bestScore');if(!old||score>old.value)await saveRecord({id:'bestScore',value:score,date:new Date().toISOString()});if(correct)await saveRecord({id:'lesson01',completed:true,date:new Date().toISOString()});box.innerHTML='<div class="result">'+(correct?'إجابة صحيحة. أحسنت! المشروع يبيع تجربة متكاملة.':'ليست الإجابة الصحيحة. فكر في القيمة الكاملة التي يحصل عليها العميل.')+'<br>نتيجة هذا السؤال: '+score+'/100'+(correct?'<br><button class="secondary" style="margin-top:10px" onclick="showPage(&quot;progress&quot;)">عرض تقدمي</button>':'')+'</div>';refreshStats()}
+function sendChat(){const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;const box=document.getElementById('chatbox');box.insertAdjacentHTML('beforeend','<div class="bubble user"></div>');box.lastElementChild.textContent=v;const reply=document.createElement('div');reply.className='bubble ai';reply.textContent='استلمت سؤالك. في النسخة 0.1 هذا رد تجريبي: قبل التوصية نحتاج تحديد الهدف، والبيانات المتاحة، والتكلفة، والمخاطر، والنتيجة المطلوبة. ربط نموذج AI الحقيقي قادم في المرحلة التالية.';box.appendChild(reply);input.value='';box.scrollTop=box.scrollHeight}
+function runCouncil(){const v=document.getElementById('decision').value.trim(),out=document.getElementById('councilResult');if(!v){out.innerHTML='<div class="result">اكتب القرار المطلوب تحليله أولًا.</div>';return}out.innerHTML='<div class="result"><b>تحليل تجريبي للقرار:</b><br>'+escapeHTML(v)+'<br><br><b>المالي:</b> احسب الاستثمار والتكاليف المتغيرة والهامش وفترة الاسترداد.<br><b>التشغيل:</b> تحقق من توفر الأشخاص والوقت والمكان.<br><b>التسويق:</b> اختبر وجود طلب حقيقي قبل شراء المخزون.<br><b>الفني:</b> حدد الأدوات والمهارات والضمان.<br><b>المراجع الناقد:</b> لا تعتمد القرار قبل اختبار الطلب وتقدير أسوأ سيناريو.<br><br><span class="small">هذه زوايا تحليل ثابتة للتجربة وليست آراء خبراء AI منفصلين.</span></div>'}
+function runSimulation(){const v=document.querySelector('input[name="sim"]:checked'),out=document.getElementById('simResult');if(!v){out.innerHTML='<div class="result">اختر أحد السيناريوهات.</div>';return}const msgs={repair:'اختيار الصيانة والبيع: اختبر الطلب أولًا، ابدأ بخدمات محدودة، واحسب تكلفة القطع والعمالة والمرتجعات. لا تربط كامل الميزانية بمخزون بطيء الحركة.',events:'اختيار المناسبات: اختبر باقات صغيرة وحجوزات مسبقة، واحسب تكلفة التجهيز والعمالة والطعام، وقِس هامش مساهمة كل مناسبة.',hold:'الاحتفاظ بالميزانية: قرار حذر إذا كانت البيانات ناقصة. استخدم جزءًا صغيرًا لاختبار الطلب واجمع عروض أسعار قبل الالتزام.'};out.innerHTML='<div class="result">'+msgs[v.value]+'<br><br><b>قاعدة المحاكاة:</b> لا توجد إجابة صحيحة دون بيانات عن الطلب والتكلفة والقدرة التشغيلية.</div>'}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function exportData(){const records=[];for(const id of ['lesson01','lastScore','bestScore']){const r=await getRecord(id);if(r)records.push(r)}const blob=new Blob([JSON.stringify({app:'GCAI by ORTI',version:'0.1',exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gcai-progress-backup.json';a.click();URL.revokeObjectURL(a.href)}
+async function resetData(){if(!confirm('هل تريد مسح سجل التجربة المحلي؟'))return;const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>refreshStats()}
+(async()=>{try{await openDB();document.getElementById('storageStatus').textContent='التخزين المحلي IndexedDB يعمل على هذا المتصفح.';await refreshStats()}catch(e){document.getElementById('storageStatus').textContent='تعذر تشغيل التخزين المحلي في هذا المتصفح.'}})();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
